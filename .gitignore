@@ -4,3 +4,4 @@
 *.mobileprovision
 /build/
 /*-unsigned.apk
+/android/build/*.apk

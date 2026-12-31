@@ -1,13 +1,5 @@
-## Android 0.33
+# Android
 
-Pokrenuti iz korijena repozitorija uz baksmali i smali 2.5.2, Python 3 i patch.
+Stalni link vodi na android/Prosvjetar.apk. Za provjeru ažuriranja iz instaliranih aplikacija potrebna je i identična kopija s brojem verzije iz docs/version.json. Pri objavi zamijenite obje datoteke i uklonite prethodnu numerisanu kopiju. Zadržite paket ba.prosvjetar.t31 i isti certifikat.
 
-```sh
-mkdir -p build
-baksmali d android/original/Prosvjetar_0.3.apk -o build/src
-patch -d build/src -p1 < android/build/webview.patch
-smali a --api 26 build/src -o build/classes.dex
-python3 android/build/package.py
-```
-
-Za nadogradnju potpisati originalnim ključem pomoću Android apksigner alata. Provjeriti certifikat u odnosu na 0.3, instalaciju preko stare verzije, snimanje ekrana i mrežnu provjeru. Tek tada objaviti APK u mapi android i promijeniti androidVersion na 35 i apk na Prosvjetar_0.33.apk u docs/version.json.
+Skripte iz ove mape odnose se samo na raniji paket ba.prosvjetar.v05. Za njega se izvorni APK po potrebi lokalno vraća iz privatne rezervne kopije u android/build/Prosvjetar_0.3.apk.

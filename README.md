@@ -3,7 +3,7 @@
 Aplikacija za prosvjetne radnike.
 
 - [Otvori Prosvjetar 0.33](https://kenancemo1977.github.io/Prosvjetar/). Za iPhone i iPad u Safariju odaberite Dijeli → Dodaj na početni ekran.
-- [Preuzmi Prosvjetar za Android 0.34](android/Prosvjetar_0.3.apk?raw=true). Naziv datoteke ostaje isti zbog postojećeg linka. Instalira se preko Prosv TEST 0.33 i odvojeno od [originalnog Prosvjetara 0.3](android/original/Prosvjetar_0.3.apk?raw=true). Sačuvajte staru aplikaciju dok ne provjerite prijenos podataka.
+- [Preuzmi Prosvjetar za Android](https://github.com/kenancemo1977/Prosvjetar/raw/main/android/Prosvjetar.apk) · verzija 0.34
 
 Web i Android čuvaju podatke odvojeno. Za prijenos koristite sigurnosnu kopiju. Prije nadogradnje napravite sigurnosnu kopiju.
 
