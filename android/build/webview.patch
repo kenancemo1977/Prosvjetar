@@ -9,7 +9,7 @@
  
      invoke-virtual {v0, v2, v1}, Landroid/webkit/WebView;->evaluateJavascript(Ljava/lang/String;Landroid/webkit/ValueCallback;)V
  
-@@ -337,15 +337,6 @@
+@@ -337,15 +337,8 @@
      .line 15
      invoke-super {p0, p1}, Landroid/app/Activity;->onCreate(Landroid/os/Bundle;)V
  
@@ -19,6 +19,8 @@
 -    move-result-object p1
 -
 -    const/16 v0, 0x2000
++    const/16 v0, 0x2000
++
 -
 -    invoke-virtual {p1, v0}, Landroid/view/Window;->addFlags(I)V
 -
