@@ -1,0 +1,43 @@
+--- a/ba/prosvjetar/app/Main.smali
++++ b/ba/prosvjetar/app/Main.smali
+@@ -324,7 +324,7 @@
+ 
+     invoke-direct {v1, p0}, Lba/prosvjetar/app/Main$$ExternalSyntheticLambda1;-><init>(Lba/prosvjetar/app/Main;)V
+ 
+-    const-string v2, "!!document.querySelector(\'dialog[open]\') || document.body.className!==\'landing\' ? (appBack(),true) : false"
++    const-string v2, "window.prosvjetarBack ? window.prosvjetarBack() : false"
+ 
+     invoke-virtual {v0, v2, v1}, Landroid/webkit/WebView;->evaluateJavascript(Ljava/lang/String;Landroid/webkit/ValueCallback;)V
+ 
+@@ -337,15 +337,6 @@
+     .line 15
+     invoke-super {p0, p1}, Landroid/app/Activity;->onCreate(Landroid/os/Bundle;)V
+ 
+-    .line 16
+-    invoke-virtual {p0}, Lba/prosvjetar/app/Main;->getWindow()Landroid/view/Window;
+-
+-    move-result-object p1
+-
+-    const/16 v0, 0x2000
+-
+-    invoke-virtual {p1, v0}, Landroid/view/Window;->addFlags(I)V
+-
+     .line 17
+     const-string p1, "day"
+ 
+--- a/ba/prosvjetar/app/Main$1.smali
++++ b/ba/prosvjetar/app/Main$1.smali
+@@ -57,7 +57,13 @@
+ 
+     const-string v3, "text/plain"
+ 
++    if-nez v1, :local_asset
++    const-string v0, "https://raw.githubusercontent.com/kenancemo1977/Prosvjetar/main/docs/version.json"
++    invoke-virtual {v0, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++    move-result v1
+     if-eqz v1, :cond_185
++    return-object v2
++    :local_asset
+ 
+     .line 52
+     :try_start_15

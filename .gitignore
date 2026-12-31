@@ -2,3 +2,5 @@
 *.keystore
 *.p12
 *.mobileprovision
+/build/
+/*-unsigned.apk

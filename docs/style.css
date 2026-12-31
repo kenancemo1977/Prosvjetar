@@ -3265,3 +3265,9 @@ input, textarea, button, select, dialog { color-scheme: inherit; }
     .stage30 { width: 100dvh; height: 100vw; }
   }
 }
+#schoolChoices,#matches,#schoolList,#manualSchool{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+#schoolChoices button,#matches button,#schoolList select,#schoolList+button{min-height:46px;white-space:normal;height:auto;overflow-wrap:anywhere;width:100%}
+#matches button{text-align:left;justify-content:flex-start}
+#matches{max-height:32vh;overflow:auto;gap:5px}
+#matches:empty{display:none}
+#schoolList+button{margin-top:16px}
