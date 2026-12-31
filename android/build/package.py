@@ -1,6 +1,6 @@
 import zipfile,glob,pathlib,struct
 from pathlib import Path
-with zipfile.ZipFile('android/Prosvjetar_0.3.apk') as src, zipfile.ZipFile('Prosvjetar-0.33-unsigned.apk','w') as out:
+with zipfile.ZipFile('android/original/Prosvjetar_0.3.apk') as src, zipfile.ZipFile('Prosvjetar-0.33-unsigned.apk','w') as out:
  for info in src.infolist():
   n=info.filename
   if n.startswith('META-INF/'):continue

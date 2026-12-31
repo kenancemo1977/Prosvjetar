@@ -4,7 +4,7 @@ Pokrenuti iz korijena repozitorija uz baksmali i smali 2.5.2, Python 3 i patch.
 
 ```sh
 mkdir -p build
-baksmali d android/Prosvjetar_0.3.apk -o build/src
+baksmali d android/original/Prosvjetar_0.3.apk -o build/src
 patch -d build/src -p1 < android/build/webview.patch
 smali a --api 26 build/src -o build/classes.dex
 python3 android/build/package.py
