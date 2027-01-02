@@ -5,3 +5,9 @@
 /build/
 /*-unsigned.apk
 /android/build/*.apk
+/private-signing/
+/upload/
+*lozinka*
+*Lozinka*
+*privatni-kljucevi*
+__pycache__/
