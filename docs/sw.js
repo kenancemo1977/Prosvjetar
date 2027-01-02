@@ -1,6 +1,8 @@
-const C = "prosvjetar-main-35",
+const C = "prosvjetar-main-37",
   F = [
     "schools.js",
+    "modules.js",
+    "modules.css",
     "./",
     "manrope-latin-wght-normal.woff2",
     "laws/4123f2.pdf",
