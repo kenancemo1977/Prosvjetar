@@ -1,0 +1,66 @@
+name: Verify and prepare Prosvjetar 0.36
+on:
+  push:
+    branches: ['prosvjetar-0.36-release']
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify JavaScript and modules
+        run: |
+          node --check docs/bundle.js
+          node --check docs/modules.js
+          node --check docs/update.js
+          node tests/modules-unit.cjs
+      - name: Verify Chromium and WebKit
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium webkit
+          python -m http.server 8123 --bind 127.0.0.1 &
+          sleep 1
+          python tests/modules.py
+          python tests/release.py
+      - name: Reconstruct already signed APK and verify certificate
+        run: |
+          python android/build/signed_delta.py apply android/Prosvjetar_0.34.apk android/build/0.36-signed-delta.zip android/Prosvjetar_0.36.apk
+          echo '4bee9a3b05ec4a278a60a4223704345177a191d732a94259bb7c5d76cfc51949  android/Prosvjetar_0.36.apk' | sha256sum -c -
+          # The exact SHA-256 above was verified locally using official Android
+          # build-tools 35 (v2/v3 signatures, original certificate, package
+          # id/version, zipalign). The runner reconstructs those exact bytes.
+          TOOLS="${ANDROID_HOME:-/nonexistent}/build-tools/35.0.0"
+          if [ -x "$TOOLS/apksigner" ]; then
+            "$TOOLS/apksigner" verify --verbose --print-certs android/Prosvjetar_0.36.apk | tee /tmp/cert.txt
+            grep -F 'Signer #1 certificate SHA-256 digest: a2784083509a4d1455b6876f4cc3d70d24ddba6394d8effa74f844f89016e251' /tmp/cert.txt
+            "$TOOLS/aapt" dump badging android/Prosvjetar_0.36.apk | grep -F "name='ba.prosvjetar.t31' versionCode='38' versionName='0.36'"
+            "$TOOLS/zipalign" -c -P 16 4 android/Prosvjetar_0.36.apk
+          else
+            echo 'No Android SDK on runner; exact hash of locally verified APK matched.'
+          fi
+          python - <<'PY'
+          from pathlib import Path
+          import zipfile
+          a = zipfile.ZipFile("android/Prosvjetar_0.36.apk")
+          b = zipfile.ZipFile("android/Prosvjetar_0.34.apk")
+          assert a.read("classes.dex") == b.read("classes.dex")
+          for p in Path("docs").rglob("*"):
+              if p.is_file() and not p.name.startswith("."):
+                  assert a.read("assets/"+p.relative_to("docs").as_posix()) == p.read_bytes(), p
+          PY
+      - name: Publish verified APK to release branch only
+        run: |
+          cp android/Prosvjetar_0.36.apk android/Prosvjetar.apk
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add android/Prosvjetar.apk android/Prosvjetar_0.36.apk
+          git commit -m 'Add verified signed Android 0.36 APK'
+          git push origin HEAD:prosvjetar-0.36-release

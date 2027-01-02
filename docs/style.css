@@ -3329,3 +3329,9 @@ dialog .extra button.archive33 { margin:8px 0!important }
   flex:none;
 }
 #contestMsg21:empty { display:none }
+
+/* Prosvjetar 0.36: always use the same light palette, including native form controls. */
+:root, html, body { color-scheme: light; color-scheme: only light; }
+input, textarea, select, button, dialog, ::backdrop { color-scheme: light; color-scheme: only light; }
+.version-label { font-size: 12px; font-weight: 700; margin: 12px 0 2px; color: #435b60; }
+#upd { color-scheme: light; color-scheme: only light; background: #fff; color: #24233c; }

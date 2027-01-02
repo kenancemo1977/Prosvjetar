@@ -1,4 +1,4 @@
-const C = "prosvjetar-main-37",
+const C = "prosvjetar-main-38",
   F = [
     "schools.js",
     "modules.js",
