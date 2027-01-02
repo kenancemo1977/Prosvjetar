@@ -1,5 +1,5 @@
 (() => {
-  const V = 35,
+  const V = 37,
     android = !!window.AndroidLocal;
   const remote =
     "https://raw.githubusercontent.com/kenancemo1977/Prosvjetar/main/docs/version.json";
@@ -30,7 +30,7 @@
               "https://github.com/kenancemo1977/Prosvjetar/raw/main/android/" +
               j.apk;
             show();
-          } else if (manual) msg("Imate najnoviju verziju (0.33).");
+          } else if (manual) msg("Imate najnoviju verziju (0.35).");
           return;
         } catch {
         } finally {

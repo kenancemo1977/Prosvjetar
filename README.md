@@ -2,10 +2,14 @@
 
 Aplikacija za prosvjetne radnike.
 
-- [Otvori Prosvjetar 0.33](https://kenancemo1977.github.io/Prosvjetar/). Za iPhone i iPad u Safariju odaberite Dijeli → Dodaj na početni ekran.
+- [Otvori Prosvjetar 0.35](https://kenancemo1977.github.io/Prosvjetar/). Za iPhone i iPad u Safariju odaberite Dijeli → Dodaj na početni ekran.
 - [Preuzmi Prosvjetar za Android](https://github.com/kenancemo1977/Prosvjetar/raw/main/android/Prosvjetar.apk) · verzija 0.34
 
 Web i Android čuvaju podatke odvojeno. Za prijenos koristite sigurnosnu kopiju. Prije nadogradnje napravite sigurnosnu kopiju.
+
+## Izdanje 0.35 (web)
+
+Dodani su moduli Saradnja sa roditeljima, Školske kamere i Izvještaji. [Upute za nove module i AI](MODULES.md). Android ostaje 0.34.
 
 ## Izdanje 0.33
 
